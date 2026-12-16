@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>روتيني اليومي</title>
+<meta name="claude:search" content="تطبيق عربي لتتبع الروتين اليومي: أذكار الصباح والمساء والنوم، مسبحة إلكترونية، قائمة سور القرآن، مهام الدراسة مع مؤقت، سجل النوم برسم بياني، وتحدي عادة جديدة كل أحد. يشبه تطبيقات العادات والمفكرة اليومية بألوان تركوازية ومرجانية ووضع ليلي.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#800020">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="روتيني">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf5f6;--card:#fff;--ink:#2a1218;--mute:#8a6f75;--teal:#800020;--coral:#a8324a;--lav:#5c0f26;--line:#f0e1e4;--on:#fff;--shadow:0 6px 22px rgba(90,15,35,.09);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+:root[data-theme="dark"]{--bg:#1a0e12;--card:#27151b;--ink:#f6eaec;--mute:#b99aa1;--teal:#f2889b;--coral:#f6a3b1;--lav:#d0708a;--line:#3d2229;--on:#2a0a12;--shadow:0 6px 22px rgba(0,0,0,.4);color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;font-family:Cairo,Tajawal,system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;display:flex}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:14px;padding:.55rem 1rem;background:var(--line);transition:transform .15s,background .2s}
+button:active{transform:scale(.95)}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--lav);outline-offset:2px}
+.btn{background:var(--teal);color:var(--on);font-weight:600}.btn.c{background:var(--coral);color:var(--on)}.btn.l{background:var(--lav);color:var(--on)}
+input,select,textarea{background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:.55rem .8rem;width:100%}
+textarea{min-height:90px;resize:vertical}
+nav{width:210px;padding:1.2rem .9rem;background:var(--card);box-shadow:var(--shadow);position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:.4rem}
+nav h1{font-size:1.3rem;margin:.2rem .6rem 1rem;color:var(--teal);font-weight:800}
+nav button{text-align:right;background:none;padding:.7rem .9rem;font-weight:600;color:var(--mute)}
+nav button.on{background:linear-gradient(135deg,var(--teal),var(--lav));color:var(--on)}
+nav .sp{flex:1}
+main{flex:1;padding:1.5rem;max-width:900px;margin:0 auto;min-width:0}
+.card{background:var(--card);border-radius:22px;padding:1.2rem;box-shadow:var(--shadow);margin-bottom:1rem}
+h2{margin:.2rem 0 1rem;font-size:1.5rem}h3{margin:.2rem 0 .8rem}
+.hero{background:linear-gradient(135deg,#800020,#5c0f26 70%,#a8324a);color:#fff;border-radius:26px;padding:1.6rem;margin-bottom:1rem;box-shadow:var(--shadow)}
+.hero h2{font-size:1.9rem;margin:0}.hero p{margin:.4rem 0 0;opacity:.95}
+.quote{border-right:5px solid var(--coral);padding:.4rem 1rem;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem}
+.stat{border-radius:20px;padding:1rem;color:#13222d}.stat b{display:block;font-size:1.6rem}.stat small{font-weight:600}
+.s1{background:#f6d5db}.s2{background:#fbe4e8}.s3{background:#ead0d6}.s4{background:#f3dcc9}
+:root[data-theme="dark"] .stat{color:#13222d}
+.tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1rem}.tabs button.on{background:var(--teal);color:var(--on);font-weight:600}
+.zc{display:block;width:100%;text-align:center;background:var(--card);border:1.5px solid var(--line);border-radius:24px;padding:1.2rem 1rem;margin-bottom:.9rem;box-shadow:var(--shadow);cursor:pointer;user-select:none;transition:opacity .3s,background .3s}
+.zc p{margin:0 0 1rem;font-size:1.3rem;line-height:2.3;font-weight:600}
+.zc .ft{display:flex;align-items:center;justify-content:space-between;gap:1rem;border-top:1px dashed var(--line);padding-top:.8rem;color:var(--mute);font-size:.9rem;text-align:right}
+.ring{flex:0 0 auto;width:74px;height:74px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--teal) calc(var(--p)*1%),var(--line) 0);position:relative;transition:transform .2s}
+.ring::before{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--card)}
+.ring b{position:relative;font-size:1.5rem;color:var(--teal)}
+.zc:active .ring{transform:scale(1.12)}
+.zc.ok{background:var(--bg);opacity:.6}
+
+
+
+.bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden;margin:.4rem 0 1rem}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--lav));transition:width .4s}
+.row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}.row>*{flex:1;min-width:110px}.row>button{flex:0 0 auto}
+.tasks{list-style:none;padding:0;margin:0}.tasks li{display:flex;gap:.6rem;align-items:center;padding:.6rem;border-radius:14px;background:var(--bg);margin-bottom:.4rem;border-right:5px solid var(--teal)}
+.tasks li.p2{border-color:var(--lav)}.tasks li.p3{border-color:var(--coral)}.tasks li span{flex:1}.tasks small{color:var(--mute)}
+.tasks button{padding:.3rem .7rem}
+.tasks li.dn span{text-decoration:line-through;color:var(--mute)}
+.big{width:210px;height:210px;border-radius:50%;margin:1rem auto;display:grid;place-items:center;font-size:4rem;font-weight:800;color:var(--on);background:radial-gradient(circle at 30% 25%,var(--coral),var(--lav));box-shadow:0 12px 34px rgba(128,0,32,.35);user-select:none}
+.big:active{transform:scale(.94)}
+.tmr{font-size:2.6rem;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;color:var(--lav)}
+.quran{font-size:1.7rem;line-height:2.6;text-align:center;padding:1rem}
+.sl{max-height:380px;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.5rem}
+.sl button{text-align:right;background:var(--bg)}
+.chart{display:flex;align-items:flex-end;gap:6px;height:170px;border-bottom:2px solid var(--line);padding:0 .4rem;overflow-x:auto}
+.chart div{flex:1;min-width:26px;border-radius:9px 9px 0 0;position:relative;text-align:center;font-size:.75rem;color:#13222d;font-weight:700}
+.chart small{position:absolute;bottom:-1.4rem;right:0;left:0;color:var(--mute);font-weight:400}
+.tbl{width:100%;border-collapse:collapse;margin-top:2rem}.tbl td,.tbl th{padding:.45rem;border-bottom:1px solid var(--line);text-align:right}
+.pill{display:inline-block;padding:.15rem .7rem;border-radius:99px;font-size:.85rem;font-weight:600}
+.good{background:#b9f0e8;color:#0c4a42}.mid{background:#ffe9bf;color:#5a3d00}.bad{background:#ffd3cb;color:#6b1a0e}
+.empty{color:var(--mute);text-align:center;padding:1rem}
+.fade{animation:in .35s ease}@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:700px){
+body{display:block}main{padding:1rem 1rem calc(5.5rem + env(safe-area-inset-bottom,0px))}
+nav{position:fixed;inset:auto 0 0 0;width:auto;height:auto;flex-direction:row;padding:.4rem .4rem calc(.4rem + env(safe-area-inset-bottom,0px));z-index:5;border-radius:20px 20px 0 0;gap:.2rem}
+nav h1,nav .sp{display:none}nav button{flex:1;text-align:center;padding:.5rem .1rem;font-size:.78rem}nav button b{display:block;font-size:1.2rem}}
+</style>
+</head>
+<body>
+<nav id="nav"></nav>
+<main id="view"></main>
+<script>
+const K='routine_v1';
+const def={page:'home',dark:null,days:{},tasks:[],target:'23:00',sleep:[],tType:0,tCount:0,sun:{},timer:null};
+let S=Object.assign({},def);
+try{S=Object.assign({},def,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s);
+const iso=d=>d.toLocaleDateString('sv-SE');
+const today=()=>iso(new Date());
+const day=(d=today())=>S.days[d]||(S.days[d]={az:{},tasbih:0,min:0,harvest:''});
+const weekKey=()=>{const d=new Date();d.setDate(d.getDate()-d.getDay());return iso(d)};
+const wk=()=>S.sun[weekKey()]||(S.sun[weekKey()]={skill:'',notes:'',done:false});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let sub='morning',qSearch='',qOpen=0,tick=null,justDone=false;
+
+const QUOTES=['خطوة صغيرة كل يوم أفضل من حلم كبير بلا بداية.','الاستمرارية تصنع ما لا تصنعه الحماسة.','ما تفعله اليوم يصنع من ستكون عليه غداً.','أنجز مهمة واحدة الآن، وسترى كيف يتغير يومك.','الراحة جزء من الإنجاز، فنم جيداً وابدأ بقوة.','اجعل نيتك صافية وعملك منتظماً، والباقي يأتي.','لا تقارن بدايتك بنهاية غيرك.','كل صفحة تذاكرها اليوم تقرّبك من هدفك.'];
+const STUDYQ=['ركّز عشر دقائق فقط، وستجد أنك تتابع.','أنت تبني مستقبلك الآن، واصل.','التعب مؤقت، والمعرفة تبقى.','اشرب ماء، خذ نفساً، وعد بقوة.'];
+const SURAH='الفاتحة،البقرة،آل عمران،النساء،المائدة،الأنعام،الأعراف،الأنفال،التوبة،يونس،هود،يوسف،الرعد،إبراهيم،الحجر،النحل،الإسراء،الكهف،مريم،طه،الأنبياء،الحج،المؤمنون،النور،الفرقان،الشعراء،النمل،القصص،العنكبوت،الروم،لقمان،السجدة،الأحزاب،سبأ،فاطر،يس،الصافات،ص،الزمر،غافر،فصلت،الشورى،الزخرف،الدخان،الجاثية،الأحقاف،محمد،الفتح،الحجرات،ق،الذاريات،الطور،النجم،القمر،الرحمن،الواقعة،الحديد،المجادلة،الحشر،الممتحنة،الصف،الجمعة،المنافقون،التغابن،الطلاق،التحريم،الملك،القلم،الحاقة،المعارج،نوح،الجن،المزمل،المدثر،القيامة،الإنسان،المرسلات،النبأ،النازعات،عبس،التكوير،الانفطار،المطففين،الانشقاق،البروج،الطارق،الأعلى،الغاشية،الفجر،البلد،الشمس،الليل،الضحى،الشرح،التين،العلق،القدر،البينة،الزلزلة،العاديات،القارعة،التكاثر،العصر،الهمزة،الفيل،قريش،الماعون،الكوثر،الكافرون،النصر،المسد،الإخلاص،الفلق،الناس'.split('،');
+const TXT={1:'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ۝ الرَّحْمَٰنِ الرَّحِيمِ ۝ مَالِكِ يَوْمِ الدِّينِ ۝ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ۝ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ۝ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ',
+103:'وَالْعَصْرِ ۝ إِنَّ الْإِنْسَانَ لَفِي خُسْرٍ ۝ إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ',
+108:'إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ ۝ فَصَلِّ لِرَبِّكَ وَانْحَرْ ۝ إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ',
+112:'قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ',
+113:'قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِنْ شَرِّ مَا خَلَقَ ۝ وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ',
+114:'قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ'};
+const KURSI=['آية الكرسي: اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ… (تُقرأ كاملة)',1];
+const QUL=['سور الإخلاص والفلق والناس',3];
+const LAA=['لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ',10];
+const SAYYID=['اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ (سيد الاستغفار)',1];
+const BISM=['بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ',3];
+const RADI=['رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ ﷺ نَبِيًّا',3];
+const SUB=['سُبْحَانَ اللَّهِ وَبِحَمْدِهِ',100],ISTG=['أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ',100];
+const AZ={
+morning:[KURSI,QUL,['أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ',1],['اللَّهُمَّ بِكَ أَصْبَحْنَا وَبِكَ أَمْسَيْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ',1],SAYYID,BISM,RADI,SUB,LAA,ISTG],
+evening:[KURSI,QUL,['أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ',1],['اللَّهُمَّ بِكَ أَمْسَيْنَا وَبِكَ أَصْبَحْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ الْمَصِيرُ',1],SAYYID,BISM,RADI,SUB,LAA,ISTG],
+sleep:[KURSI,QUL,['بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا',1],['سُبْحَانَ اللَّهِ',33],['الْحَمْدُ لِلَّهِ',33],['اللَّهُ أَكْبَرُ',34],['اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ',3]],
+friday:[['قراءة سورة الكهف',1],['الإكثار من الصلاة على النبي ﷺ: اللهم صلِّ وسلِّم على نبينا محمد',100],['الاغتسال والتطيّب ولبس أحسن الثياب والسواك',1],['التبكير إلى صلاة الجمعة',1],['الدعاء في آخر ساعة بعد العصر',1],['الإكثار من الاستغفار والدعاء',50]]};
+const TS=['سبحان الله','الحمد لله','الله أكبر','أستغفر الله','لا إله إلا الله','لا حول ولا قوة إلا بالله'];
+const PRI=['','عادية','مهمة','عاجلة'];const TN={lecture:'محاضرة',project:'مشروع',back:'متراكم',urgent:'عاجلة'},TP={lecture:1,project:2,back:2,urgent:3};
+
+function greet(){const h=new Date().getHours();return h<5?'ليلة هادئة':h<12?'صباح الخير':h<17?'نهارك سعيد':h<20?'مساء الخير':'مساء النور'}
+function azPct(c){const l=AZ[c],d=day().az[c]||{};let t=0,g=0;l.forEach((z,i)=>{t+=z[1];g+=Math.min(d[i]||0,z[1])});return Math.round(g/t*100)}
+function fmtMin(m){return Math.floor(m/60)+' س '+(m%60)+' د'}
+function hrsOf(b,w){const [bh,bm]=b.split(':').map(Number),[wh,wm]=w.split(':').map(Number);let m=(wh*60+wm)-(bh*60+bm);if(m<=0)m+=1440;return m/60}
+function qual(h){return h>=7&&h<=9?['ممتازة','good']:h>=6&&h<=10?['جيدة','mid']:['ضعيفة','bad']}
+const bars=(p)=>`<div class="bar"><i style="width:${p}%"></i></div>`;
+
+const pages={
+home(){const d=day(),dt=new Date(),n=S.tasks.filter(t=>t.done&&t.at&&t.at.slice(0,10)===today()).length;
+const ls=S.sleep.find(s=>s.date===today())||S.sleep[S.sleep.length-1];
+const hij=dt.toLocaleDateString('ar-SA-u-ca-islamic',{day:'numeric',month:'long',year:'numeric'}),gr=dt.toLocaleDateString('ar',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const q=QUOTES[Math.floor(dt/864e5)%QUOTES.length];
+return `<div class="hero"><h2>${greet()} 🌿</h2><p>${gr}</p><p>${hij}</p></div>
+<div class="card quote">${q}</div>
+<div class="grid"><div class="stat s1"><small>مهام منجزة اليوم</small><b>${n}</b></div><div class="stat s2"><small>وقت الدراسة</small><b>${fmtMin(d.min)}</b></div><div class="stat s3"><small>آخر نوم</small><b>${ls?ls.hrs.toFixed(1)+' س':'—'}</b></div><div class="stat s4"><small>الأذكار</small><b>صباح ${azPct('morning')}٪</b><small>مساء ${azPct('evening')}٪</small></div></div>`},
+
+azkar(){const tabs=[['morning','☀️ الصباح'],['evening','🌙 المساء'],['sleep','😴 النوم'],['friday','🕌 الجمعة'],['quran','📖 القرآن'],['tasbih','📿 المسبحة']];
+let h=`<h2>الأذكار والقرآن</h2><div class="tabs">${tabs.map(t=>`<button data-act="sub" data-v="${t[0]}" class="${sub===t[0]?'on':''}">${t[1]}</button>`).join('')}</div>`;
+if(AZ[sub]){const d=day().az[sub]||{};h+=`<div class="card">${bars(azPct(sub))}<div class="row" style="justify-content:space-between"><span>الإنجاز: <b>${azPct(sub)}٪</b></span><button data-act="zkreset">إعادة ضبط</button></div></div>`+AZ[sub].map((z,i)=>{const n=z[1],done=Math.min(d[i]||0,n),left=n-done;return `<div class="zc ${left?'':'ok'}" role="button" tabindex="0" data-act="zk" data-i="${i}"><p>${esc(z[0])}</p><div class="ft"><span>${n>1?'التكرار: '+n+' مرات':'مرة واحدة'}<br>${left?'انقر على البطاقة للعدّ':'تم بحمد الله ✓'}</span><div class="ring" style="--p:${done/n*100}"><b>${left?left:'✓'}</b></div></div></div>`}).join('')}
+else if(sub==='quran'){h+=`<div class="card">`;if(qOpen){const n=qOpen;h+=`<button data-act="qback">← القائمة</button><h3 style="text-align:center">سورة ${SURAH[n-1]}</h3>`+(TXT[n]?`<div class="quran">${TXT[n]}</div>`:`<p class="empty">نص هذه السورة غير مضمّن في الصفحة، لأن الصفحات المنشورة لا تستطيع الاتصال بخدمات خارجية.<br><br><a href="https://quran.com/${n}" target="_blank" rel="noopener">اقرأها على quran.com</a></p>`)}
+else{h+=`<input id="qs" data-bind="qs" placeholder="ابحث عن سورة…" value="${esc(qSearch)}"><p class="empty">السور المتاحة للقراءة هنا: الفاتحة، العصر، الكوثر، الإخلاص، الفلق، الناس. الباقي يُفتح على quran.com.</p><div class="sl" id="ql">${qList()}</div>`}h+=`</div>`}
+else{const c=S.tCount,tot=day().tasbih;h+=`<div class="card" style="text-align:center"><div class="row" style="justify-content:center">${TS.map((t,i)=>`<button data-act="tt" data-v="${i}" class="${S.tType===i?'btn':''}">${t}</button>`).join('')}</div><h3 style="margin-top:1rem">${TS[S.tType]}</h3><div class="big" data-act="tap" role="button" tabindex="0" id="tapb">${c}</div><p>مجموع تسبيحات اليوم: <b id="ttot">${tot}</b></p><button class="btn c" data-act="treset">إعادة ضبط العداد</button></div>`}
+return h},
+
+study(){const d=day(),run=S.timer;
+const li=(list)=>{const a=S.tasks.filter(t=>!t.done&&t.list===list).sort((x,y)=>y.pri-x.pri);return a.length?`<ul class="tasks">${a.map(t=>`<li class="p${t.pri}"><button data-act="done" data-id="${t.id}" title="تم">○</button><span>${esc(t.t)}<br><small>${TN[t.type]||PRI[t.pri]}</small></span>${list==='back'?`<button data-act="mv" data-id="${t.id}" title="انقل لليوم">لليوم</button>`:''}<button data-act="del" data-id="${t.id}">✕</button></li>`).join('')}</ul>`:'<p class="empty">لا شيء هنا، أضف مهمة جديدة.</p>'};
+const dn=S.tasks.filter(t=>t.done).sort((a,b)=>b.at.localeCompare(a.at)).slice(0,30);
+return `<h2>روتين الدراسة</h2><div class="card quote">${STUDYQ[new Date().getDate()%STUDYQ.length]}</div>
+<div class="card"><h3>إضافة مهمة</h3><div class="row"><input id="nt" placeholder="مثال: مراجعة محاضرة الفيزياء"><select id="nl"><option value="today">ماذا سأدرس اليوم</option><option value="back">المتراكم عليّ</option></select><select id="np"><option value="lecture">محاضرة</option><option value="project">مشروع</option><option value="back">متراكم</option><option value="urgent">عاجلة</option></select><button class="btn" data-act="add">أضف</button></div></div>
+<div class="card"><h3>📚 ماذا سأدرس اليوم</h3>${li('today')}</div>
+<div class="card"><h3>⏳ المتراكم عليّ</h3>${li('back')}</div>
+<div class="card"><h3>✅ ما أنجزته</h3>${dn.length?`<ul class="tasks">${dn.map(t=>`<li class="dn"><span>${esc(t.t)}<br><small>${TN[t.type]?TN[t.type]+' · ':''}أُنجزت ${new Date(t.at).toLocaleString('ar',{weekday:'short',hour:'numeric',minute:'2-digit',day:'numeric',month:'short'})}</small></span></li>`).join('')}</ul>`:'<p class="empty">ستظهر هنا مهامك المنجزة.</p>'}</div>
+<div class="card"><h3>⏱️ مؤقت الدراسة</h3><div class="tmr" id="tmr">${run?clock(Date.now()-run):'00:00:00'}</div><div class="row" style="justify-content:center;margin:.6rem 0"><button class="btn" data-act="tstart">${run?'إيقاف وحفظ':'ابدأ'}</button></div>
+<div class="row"><input type="number" id="mh" min="0" placeholder="ساعات"><input type="number" id="mm" min="0" max="59" placeholder="دقائق"><button class="btn l" data-act="madd">أضف يدوياً</button></div>
+<p>إجمالي اليوم: <b>${fmtMin(d.min)}</b></p></div>
+<div class="card"><h3>🌾 حصاد اليوم</h3><textarea data-bind="harvest" placeholder="أهم ما تعلمته أو أنجزته اليوم…">${esc(d.harvest)}</textarea></div>`},
+
+sleep(){const log=S.sleep.slice(-14),t=S.sleep.find(s=>s.date===today()),all=S.sleep;
+let trend='';if(all.length>=4){const a=all.slice(-7),b=all.slice(-14,-7),av=x=>x.reduce((s,e)=>s+e.hrs,0)/x.length;if(b.length){const df=av(a)-av(b);trend=`<p class="quote">${Math.abs(df)<.25?'نومك مستقر مقارنة بالأسبوع الماضي.':df>0?`تحسّن! معدل نومك زاد ${df.toFixed(1)} ساعة عن الأسبوع الماضي 🎉`:`معدل نومك نقص ${(-df).toFixed(1)} ساعة عن الأسبوع الماضي، حاول النوم مبكراً.`}</p>`}else trend=`<p>معدل نومك: ${av(a).toFixed(1)} ساعة</p>`}
+return `<h2>الروتين والنوم</h2><div class="card"><h3>موعد النوم المستهدف</h3><input type="time" data-bind="target" value="${S.target}"></div>
+<div class="card"><h3>سجّل نوم الليلة الماضية</h3><div class="row"><label>نمت الساعة<input type="time" id="sb" value="${t?t.bed:S.target}"></label><label>استيقظت الساعة<input type="time" id="sw" value="${t?t.wake:'07:00'}"></label><button class="btn" data-act="slog">احسب واحفظ</button></div>
+${t?`<p>${t.hrs.toFixed(1)} ساعة · الجودة <span class="pill ${qual(t.hrs)[1]}">${qual(t.hrs)[0]}</span>${t.late>5?` · تأخرت ${t.late} دقيقة عن هدفك`:t.late<-5?` · نمت قبل هدفك بـ ${-t.late} دقيقة`:' · التزمت بموعدك 👏'}</p>`:''}</div>
+<div class="card"><h3>تطور نومي</h3>${trend}${log.length?`<div class="chart">${log.map(s=>`<div style="height:${Math.min(s.hrs/12,1)*100}%;background:${s.hrs>=7&&s.hrs<=9?'var(--teal)':s.hrs>=6?'#ffd48a':'var(--coral)'}">${s.hrs.toFixed(1)}<small>${s.date.slice(5)}</small></div>`).join('')}</div>
+<table class="tbl"><tr><th>التاريخ</th><th>نمت</th><th>استيقظت</th><th>الساعات</th><th>الجودة</th></tr>${[...log].reverse().map(s=>`<tr><td>${s.date}</td><td>${s.bed}</td><td>${s.wake}</td><td>${s.hrs.toFixed(1)}</td><td><span class="pill ${qual(s.hrs)[1]}">${qual(s.hrs)[0]}</span></td></tr>`).join('')}</table>`:'<p class="empty">سجّل أول ليلة ليظهر الرسم البياني.</p>'}</div>`},
+
+sunday(){const w=wk(),isSun=new Date().getDay()===0,past=Object.entries(S.sun).filter(([k,v])=>k!==weekKey()&&v.skill).sort((a,b)=>b[0].localeCompare(a[0]));
+return `<h2>تحدي الأحد</h2><div class="hero" style="background:linear-gradient(135deg,#a8324a,#5c0f26)"><h2>${isSun?'اليوم أحد! ابدأ تحديك 🚀':'تحدي هذا الأسبوع'}</h2><p>عادة أو مهارة جديدة كل أسبوع، خطوة صغيرة ثم أخرى.</p></div>
+<div class="card"><h3>ما الذي أريد تعلّمه هذا الأسبوع؟</h3><input data-bind="skill" value="${esc(w.skill)}" placeholder="مثال: الكتابة السريعة، شرب الماء، لغة جديدة…"><h3 style="margin-top:1rem">خطوات صغيرة وملاحظات</h3><textarea data-bind="notes" placeholder="اكتب خطواتك وما لاحظته أثناء التعلّم…">${esc(w.notes)}</textarea>
+<div class="row" style="margin-top:.8rem"><button data-act="sun" class="${w.done?'btn':'btn c'}">${w.done?'✅ تعلّمتها وأنجزتها':'لم أُنجزها بعد، اضغط عند الإنجاز'}</button></div></div>
+<div class="card"><h3>سجل الأسابيع الماضية</h3>${past.length?`<ul class="tasks">${past.map(([k,v])=>`<li class="${v.done?'':'p3'}"><span>${esc(v.skill)}<br><small>أسبوع ${k}</small></span><span class="pill ${v.done?'good':'mid'}" style="flex:0">${v.done?'تعلّمتها ✓':'لم تكتمل'}</span></li>`).join('')}</ul>`:'<p class="empty">ستظهر هنا عاداتك السابقة كحافز.</p>'}</div>`}
+};
+const clock=ms=>{const s=Math.floor(ms/1e3),p=n=>String(n).padStart(2,'0');return p(Math.floor(s/3600))+':'+p(Math.floor(s%3600/60))+':'+p(s%60)};
+function qList(){return SURAH.map((n,i)=>[n,i+1]).filter(x=>x[0].includes(qSearch.trim())).map(x=>`<button data-act="qo" data-v="${x[1]}">${x[1]}. ${x[0]}</button>`).join('')||'<p class="empty">لا توجد نتيجة.</p>'}
+
+const NAV=[['home','🏡','الرئيسية'],['azkar','📿','الأذكار'],['study','📚','الدراسة'],['sleep','🌙','النوم'],['sunday','🌟','الأحد']];
+function render(){
+ $('#nav').innerHTML='<h1>روتيني 🌿</h1>'+NAV.map(n=>`<button data-act="nav" data-v="${n[0]}" class="${S.page===n[0]?'on':''}"><b>${n[1]}</b>${n[2]}</button>`).join('')+`<div class="sp"></div><button data-act="theme"><b>◐</b>الوضع الليلي</button>`;
+ const v=$('#view');v.innerHTML=pages[S.page]();v.classList.remove('fade');void v.offsetWidth;v.classList.add('fade');
+ clearInterval(tick);if(S.page==='study'&&S.timer)tick=setInterval(()=>{const e=$('#tmr');if(e)e.textContent=clock(Date.now()-S.timer)},1000);
+}
+function applyTheme(){const d=S.dark===null?matchMedia('(prefers-color-scheme: dark)').matches:S.dark;document.documentElement.dataset.theme=d?'dark':'light'}
+
+document.addEventListener('click',e=>{
+ const el=e.target.closest('[data-act]');if(!el)return;const a=el.dataset.act,v=el.dataset.v,id=+el.dataset.id;
+ if(a==='nav'){S.page=v;if(v==='azkar'&&!sub)sub='morning'}
+ else if(a==='theme'){S.dark=document.documentElement.dataset.theme!=='dark';applyTheme()}
+ else if(a==='sub'){sub=v;qOpen=0}
+ else if(a==='zk'){const d=day().az,i=+el.dataset.i;d[sub]=d[sub]||{};if((d[sub][i]||0)<AZ[sub][i][1]){d[sub][i]=(d[sub][i]||0)+1;if(navigator.vibrate)navigator.vibrate(10);if(d[sub][i]>=AZ[sub][i][1])justDone=true}}
+ else if(a==='zkreset'){day().az[sub]={}}
+ else if(a==='qo'){qOpen=+v}else if(a==='qback'){qOpen=0}
+ else if(a==='tt'){S.tType=+v;S.tCount=0}
+ else if(a==='tap'){S.tCount++;day().tasbih++;$('#tapb').textContent=S.tCount;$('#ttot').textContent=day().tasbih;save();if(navigator.vibrate)navigator.vibrate(12);return}
+ else if(a==='treset'){S.tCount=0}
+ else if(a==='add'){const t=$('#nt').value.trim();if(!t){$('#nt').focus();return}const ty=$('#np').value;S.tasks.push({id:Date.now(),t,type:ty,list:ty==='back'?'back':$('#nl').value,pri:TP[ty],done:false})}
+ else if(a==='done'){const t=S.tasks.find(x=>x.id===id);if(t){t.done=true;t.at=new Date().toISOString()}}
+ else if(a==='mv'){const t=S.tasks.find(x=>x.id===id);if(t)t.list='today'}
+ else if(a==='del'){S.tasks=S.tasks.filter(x=>x.id!==id)}
+ else if(a==='tstart'){if(S.timer){day().min+=Math.round((Date.now()-S.timer)/6e4);S.timer=null}else S.timer=Date.now()}
+ else if(a==='madd'){const m=(+$('#mh').value||0)*60+(+$('#mm').value||0);if(m>0)day().min+=m}
+ else if(a==='slog'){const b=$('#sb').value,w=$('#sw').value;if(!b||!w)return;const hrs=hrsOf(b,w),tm=s=>{const[h,m]=s.split(':').map(Number);return h*60+m};let late=tm(b)-tm(S.target);if(late<-720)late+=1440;if(late>720)late-=1440;S.sleep=S.sleep.filter(s=>s.date!==today());S.sleep.push({date:today(),bed:b,wake:w,hrs,late});S.sleep.sort((x,y)=>x.date.localeCompare(y.date))}
+ else if(a==='sun'){wk().done=!wk().done}
+ save();render();if(a==='zk'&&justDone){justDone=false;const n=document.querySelector('.zc:not(.ok)');if(n)setTimeout(()=>n.scrollIntoView({behavior:'smooth',block:'center'}),300)}});
+document.addEventListener('input',e=>{const b=e.target.dataset.bind;if(!b)return;const x=e.target.value;
+ if(b==='harvest')day().harvest=x;else if(b==='target')S.target=x;else if(b==='skill')wk().skill=x;else if(b==='notes')wk().notes=x;
+ else if(b==='qs'){qSearch=x;$('#ql').innerHTML=qList();return}save()});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.getAttribute('role')==='button'){e.preventDefault();e.target.click()}if(e.key==='Enter'&&e.target.id==='nt')document.querySelector('[data-act=add]').click()});
+applyTheme();render();
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
